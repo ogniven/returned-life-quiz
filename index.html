@@ -18,21 +18,71 @@ header { padding-bottom: 12px; }
 .return li { padding: 10px 0; border-bottom: 1px solid #ffffff30; }
 .return .closing { color: #e1e7de; }
 .card-preview { width: min(100%, 360px); height: auto; display: block; margin: 0 auto; border-radius: 4px; }
-.author { padding: 24px 0 4px; border-top: 1px solid var(--line); margin-top: 28px; }
-.author--with-photo { display: grid; align-items: start; gap: 18px; }
-.author__photo {
-  display: block;
-  width: min(100%, 232px);
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 45% 42%;
-  border-radius: 6px;
+.author {
+  --author-width: min(840px, calc(100% + 32px));
+  --author-inset: clamp(22px, 5vw, 50px);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: var(--author-width);
+  margin: 40px calc((100% - var(--author-width)) / 2) 28px;
+  background: linear-gradient(155deg, #eee8dd 0%, #faf6ef 43%, #f5f1eb 76%, #e2e7da);
 }
-.author h3 { font: 32px/1.15 Georgia, serif; letter-spacing: -.025em; }
-.author__text p:last-child { margin-bottom: 0; }
-@media (min-width: 640px) {
-  .author--with-photo { grid-template-columns: 176px minmax(0, 1fr); gap: 24px; }
+.author__photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  display: block;
+  width: 78%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, #000 32%),
+    linear-gradient(to bottom, #000 52%, transparent 99%);
+  mask-composite: intersect;
+}
+.author__text { padding: 32px var(--author-inset) 34px; }
+.author--with-photo .author__text { padding-top: clamp(168px, 57cqw, 344px); }
+.author h3 {
+  max-width: 9.5em;
+  margin-bottom: 18px;
+  color: #283e34;
+  font: 400 clamp(33px, 9cqw, 57px)/.97 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.author__body {
+  max-width: 40ch;
+  color: #33433a;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.author__mark {
+  color: #526759;
+  font-weight: 650;
+}
+.author .author__closing {
+  max-width: 21ch;
+  margin: 32px 0 22px;
+  color: #283e34;
+  font: 400 italic clamp(32px, 8cqw, 52px)/1.04 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+.author .author__signature {
+  margin: 0;
+  color: #506457;
+  letter-spacing: .19em;
+}
+@media (min-width: 720px) {
+  .author { --author-width: min(840px, calc(100vw - 48px)); }
+  .author__photo {
+    width: 62%;
+    mask-image: linear-gradient(to right, transparent, #000 41%),
+      linear-gradient(to bottom, #000 60%, transparent 99%);
+  }
+  .author--with-photo .author__text { padding-top: 52px; }
+  .author__text { padding-bottom: 44px; }
+  .author h3 { max-width: 7em; }
+  .author__body { max-width: min(41ch, 51%); }
+  .author .author__closing { margin-top: 38px; }
 }
 .status { margin-top: 8px; overflow-wrap: anywhere; }
 .status:empty { margin: 0; }
@@ -619,16 +669,18 @@ function renderResult() {
       <div id="card-status" class="note status" role="status"></div>
     </section>
     <section class="author${CONFIG.authorPhoto ? ' author--with-photo' : ''}" id="author" aria-labelledby="author-title">
-      ${CONFIG.authorPhoto ? `<img class="author__photo" src="${CONFIG.authorPhoto}" alt="Портрет Светы" loading="lazy" decoding="async" width="480" height="600">` : ''}
+      ${CONFIG.authorPhoto ? `<img class="author__photo" src="${CONFIG.authorPhoto}" alt="Портрет Светы" loading="lazy" decoding="async" width="1479" height="1536">` : ''}
       <div class="author__text">
         <h3 id="author-title">Давайте познакомимся</h3>
-        <p>Меня зовут Света. Я психолог психоаналитической ориентации.</p>
-        <p>Меня всегда удивляло, сколько сил умные, талантливые люди тратят на то, чтобы не расстроить других, не показаться наглыми, не ошибиться.</p>
-        <p>А потом у них не остаётся сил на то, чего они сами хотят.</p>
-        <p>Именно с этим я работаю.</p>
-        <p>Мне хочется, чтобы у человека оставались силы не только справляться с жизнью, но и получать от неё удовольствие. Зарабатывать, любить, путешествовать, заниматься любимым делом, заказывать десерт и строить планы, которые действительно осуществляются.</p>
-        <p>Ведь жизнь состоит не только из того, с чем мы справились, но и из того, что позволили себе прожить.</p>
-        <p class="label">SVETA MINDSET</p>
+        <div class="author__body">
+          <p>Меня зовут Света. Я психолог психоаналитической ориентации.</p>
+          <p>Меня всегда удивляло, сколько сил умные, талантливые люди тратят на то, чтобы не расстроить других, не показаться наглыми, не ошибиться.</p>
+          <p>А потом у них не остаётся сил на то, чего они сами хотят.</p>
+          <p class="author__mark">Именно с этим я работаю.</p>
+          <p>Мне хочется, чтобы у человека оставались силы не только справляться с жизнью, но и получать от неё удовольствие. Зарабатывать, любить, путешествовать, заниматься любимым делом, заказывать десерт и строить планы, которые действительно осуществляются.</p>
+        </div>
+        <p class="author__closing">Ведь жизнь состоит не только из того, с чем мы справились, но и из того, что позволили себе прожить.</p>
+        <p class="label author__signature">SVETA MINDSET</p>
       </div>
     </section>
     <section class="panel" id="offer">
