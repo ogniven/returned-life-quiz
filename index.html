@@ -18,8 +18,22 @@ header { padding-bottom: 12px; }
 .return li { padding: 10px 0; border-bottom: 1px solid #ffffff30; }
 .return .closing { color: #e1e7de; }
 .card-preview { width: min(100%, 360px); height: auto; display: block; margin: 0 auto; border-radius: 4px; }
-.author { padding: 14px 0 4px; border-top: 1px solid var(--line); margin-top: 28px; }
-.author img { display: block; width: 80px; height: 80px; object-fit: cover; border-radius: 50%; margin-bottom: 12px; }
+.author { padding: 24px 0 4px; border-top: 1px solid var(--line); margin-top: 28px; }
+.author--with-photo { display: grid; align-items: start; gap: 18px; }
+.author__photo {
+  display: block;
+  width: min(100%, 232px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 45% 42%;
+  border-radius: 6px;
+}
+.author h3 { font: 32px/1.15 Georgia, serif; letter-spacing: -.025em; }
+.author__text p:last-child { margin-bottom: 0; }
+@media (min-width: 640px) {
+  .author--with-photo { grid-template-columns: 176px minmax(0, 1fr); gap: 24px; }
+}
 .status { margin-top: 8px; overflow-wrap: anywhere; }
 .status:empty { margin: 0; }
 .offer-link { text-decoration: none; }
@@ -604,13 +618,17 @@ function renderResult() {
       <button class="secondary" onclick="copyText(shareText(), 'card-status')">Скопировать текст</button>
       <div id="card-status" class="note status" role="status"></div>
     </section>
-    <section class="author" id="author">
-      ${CONFIG.authorPhoto ? `<img src="${CONFIG.authorPhoto}" alt="Света" loading="lazy" width="80" height="80">` : ''}
-      <h3>Давайте познакомимся</h3>
-      <p>Меня зовут Света. Я психолог психоаналитической ориентации.</p>
-      <p>В своей работе я исследую, почему умные, способные люди, которые уже многое о себе понимают, продолжают откладывать собственную жизнь.</p>
-      <p>Мне интересно не только то, почему вы так поступаете, но и то, сколько всего вы могли бы прожить, если бы вам больше не приходилось так поступать.</p>
-      <p class="label">SVETA MINDSET</p>
+    <section class="author${CONFIG.authorPhoto ? ' author--with-photo' : ''}" id="author" aria-labelledby="author-title">
+      ${CONFIG.authorPhoto ? `<img class="author__photo" src="${CONFIG.authorPhoto}" alt="Портрет Светы" loading="lazy" decoding="async" width="480" height="600">` : ''}
+      <div class="author__text">
+        <h3 id="author-title">Обо мне</h3>
+        <p>Меня зовут Света. Я психолог психоаналитической ориентации.</p>
+        <p>В своей работе я исследую, почему умные, способные люди, которые уже многое понимают о себе, всё равно продолжают откладывать собственную жизнь.</p>
+        <p>Меня интересует не только, почему человек так поступает. Меня интересует, сколько жизни, сил, денег, времени и желаний он мог бы себе вернуть.</p>
+        <p>Я работаю с тем, что стоит между человеком и его собственной жизнью: страхом последствий, привычными внутренними сделками, чужими ожиданиями, стыдом, виной, тревогой, невозможностью выдержать своё желание.</p>
+        <p>Этот тест не ставит диагноз. Он помогает заметить, куда может уходить ваша жизнь.<br>
+          А дальше можно идти глубже.</p>
+      </div>
     </section>
     <section class="panel" id="offer">
       <p class="label">Авторский практикум SVETA MINDSET</p>
