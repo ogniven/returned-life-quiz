@@ -28,7 +28,7 @@ header { padding-bottom: 12px; }
   .intro h1 { font-size: clamp(38px, 10vw, 44px); }
   .intro .lead { font-size: 17px; }
 }
-</style></head><body><main><header><strong>SVETA MINDSET</strong><span>ВОЗВРАЩЁННАЯ ЖИЗНЬ</span></header><section id="app" tabindex="-1"></section><footer>Авторский инструмент самонаблюдения. Для клинической диагностики используют другие инструменты. Научную валидность квиза не проверяли. Ответы остаются в памяти этой страницы и не отправляются на сервер.</footer></main><script>
+</style></head><body><main><header><strong>SVETA MINDSET</strong><span>ВОЗВРАЩЁННАЯ ЖИЗНЬ</span></header><section id="app" tabindex="-1"></section><footer>Авторский инструмент самонаблюдения. Для клинической диагностики используют другие инструменты. Научную валидность квиза не проверяли. Ваши ответы и личные записи никуда не отправляются. Для улучшения инструмента мы собираем общую статистику посещений и прохождения вопросов без содержания ваших ответов.</footer></main><script>
 const DATA = {
   "questions": [
     [
@@ -346,8 +346,10 @@ const CONFIG = {
   publicUrl: 'https://ogniven.github.io/returned-life-quiz/',
   authorPhoto: '',
   productUrl: '',
-  // Заполнить данными из настоящего скрипта Umami.
-  umami: { scriptUrl: '', websiteId: '' }
+  umami: {
+    scriptUrl: 'https://cloud.umami.is/script.js',
+    websiteId: '4b90516c-ebf1-4b28-96b4-210161a75936'
+  }
 };
 const yearText = CONFIG.year ? `в ${CONFIG.year} году` : '';
 const nextText = CONFIG.nextYear ? `в ${CONFIG.nextYear} году` : 'теперь';
@@ -357,33 +359,61 @@ const app = document.querySelector('#app');
 const scenarios = Object.keys(DATA.results);
 const utm = new URLSearchParams(location.search);
 const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
+const analyticsEnabled = location.origin + location.pathname === CONFIG.publicUrl;
+const pendingEvents = [];
+let analyticsStatus = 'idle';
 let step = -1;
 let answers, orders, note, started, completedSteps, completed, card;
 
 document.title = title + ' | SVETA MINDSET';
 
 function setupAnalytics() {
+  if (!analyticsEnabled) return;
   const { scriptUrl, websiteId } = CONFIG.umami;
-  if (!scriptUrl || !websiteId) return;
   const script = document.createElement('script');
   script.src = scriptUrl;
   script.async = true;
+  script.referrerPolicy = 'no-referrer';
   script.dataset.websiteId = websiteId;
   script.dataset.autoTrack = 'false';
+  script.dataset.domains = location.hostname;
+  script.dataset.performance = 'false';
+  script.dataset.errors = 'false';
+
+  analyticsStatus = 'loading';
+  script.addEventListener('load', () => {
+    if (typeof window.umami?.track === 'function') {
+      analyticsStatus = 'ready';
+      sendAnalytics();
+      for (const event of pendingEvents) sendAnalytics(event);
+    } else {
+      analyticsStatus = 'unavailable';
+    }
+    pendingEvents.length = 0;
+  }, { once: true });
+  script.addEventListener('error', () => {
+    analyticsStatus = 'unavailable';
+    pendingEvents.length = 0;
+  }, { once: true });
   document.head.append(script);
 }
 
 function track(event) {
-  if (!CONFIG.umami.scriptUrl || !CONFIG.umami.websiteId || typeof window.umami?.track !== 'function') return;
-  const url = new URL(location.pathname, location.origin);
+  if (analyticsStatus === 'ready') sendAnalytics(event);
+  if (analyticsStatus === 'loading') pendingEvents.push(event);
+}
+
+function sendAnalytics(event) {
+  const url = new URL(CONFIG.publicUrl);
   for (const key of utmKeys) {
     if (utm.has(key)) url.searchParams.set(key, utm.get(key));
   }
+  const referrer = document.referrer ? new URL(document.referrer).origin : '';
   try {
-    Promise.resolve(window.umami.track(defaults => ({
-      ...defaults,
-      name: 'returned_life_' + event,
-      url: url.pathname + url.search
+    Promise.resolve(window.umami.track(({ website, hostname, screen, language }) => ({
+      website, hostname, screen, language, title, referrer,
+      url: url.pathname + url.search,
+      ...(event ? { name: 'returned_life_' + event } : {})
     }))).catch(() => {});
   } catch {
     // Сбой аналитики не прерывает прохождение.
@@ -520,8 +550,9 @@ function lifeBlock(results) {
   // При равных результатах берём примеры по очереди из каждого сценария.
   const examples = results[0].life.flatMap((_, i) => results.map(result => result.life[i])).slice(0, 5);
   return `<section id="returned-life" class="panel return">
-    <h3>Как может выглядеть ваша возвращённая жизнь</h3>
+    <h3>А ведь жизнь может выглядеть и так</h3>
     <ul>${examples.map(example => `<li>${example}</li>`).join('')}</ul>
+    <p>Для кого-то это обычный вторник. А для кого-то жизнь, о которой он пока только мечтает.</p>
     <p class="closing">${results.length === 1 ? results[0].closing : 'Возможно, свои планы снова получат место в вашем дне.'}</p>
   </section>`;
 }
@@ -536,7 +567,7 @@ function outcome({ keys, max, calm, unfamiliar }) {
     return `${heading}<p>${max ? 'В ответах пока мало повторений, чтобы выделить один сценарий.' : 'По этим ответам привычный сценарий не выделился.'}</p>
       ${context ? `<p>${context}</p>` : ''}
       <section id="returned-life" class="panel return">
-        <h3>Как может выглядеть ваша возвращённая жизнь</h3>
+        <h3>А ведь жизнь может выглядеть и так</h3>
         <p>В вашем расписании на этой неделе есть время для того, чего хочется именно вам. Как это будет выглядеть, решаете вы.</p>
       </section>
       <section class="panel"><h3>Один вопрос для себя</h3><p>Для чего вам хотелось бы освободить место в ближайшие дни?</p></section>`;
@@ -573,11 +604,13 @@ function renderResult() {
       <button class="secondary" onclick="copyText(shareText(), 'card-status')">Скопировать текст</button>
       <div id="card-status" class="note status" role="status"></div>
     </section>
-    <section class="author">
+    <section class="author" id="author">
       ${CONFIG.authorPhoto ? `<img src="${CONFIG.authorPhoto}" alt="Света" loading="lazy" width="80" height="80">` : ''}
-      <h3>Света | SVETA MINDSET</h3>
-      <p>Психолог психоаналитической ориентации.</p>
-      <p>Меня интересует, почему человек уже понимает, чего хочет от жизни, но снова выбирает привычное. И сколько собственной жизни он отдаёт за возможность не сталкиваться с чужим недовольством, неопределённостью или страхом ошибки.</p>
+      <h3>Давайте познакомимся</h3>
+      <p>Меня зовут Света. Я психолог психоаналитической ориентации.</p>
+      <p>В своей работе я исследую, почему умные, способные люди, которые уже многое о себе понимают, продолжают откладывать собственную жизнь.</p>
+      <p>Мне интересно не только то, почему вы так поступаете, но и то, сколько всего вы могли бы прожить, если бы вам больше не приходилось так поступать.</p>
+      <p class="label">SVETA MINDSET</p>
     </section>
     <section class="panel" id="offer">
       <p class="label">Авторский практикум SVETA MINDSET</p>
