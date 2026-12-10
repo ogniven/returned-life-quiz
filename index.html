@@ -1,21 +1,714 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1eb"><title>Куда ушла ваша жизнь? — SVETA MINDSET</title><style>
-:root{color-scheme:light;--bg:#f5f1eb;--ink:#26342e;--muted:#5c665e;--line:#d8d8cf;--paper:#fffdfa;--accent:#a34e49}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:620px;margin:auto;padding:22px 20px 40px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;gap:10px}header strong{font-size:12px;letter-spacing:.19em}header span{font-size:11px;color:var(--muted)}.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:28px 0 12px}h1,h2,h3,p{margin:0 0 16px}h1{font-family:Georgia,serif;font-weight:normal;line-height:1.06;font-size:clamp(40px,10vw,64px);letter-spacing:-.045em}h2{font-size:clamp(24px,5.7vw,34px);line-height:1.2;letter-spacing:-.03em}h3{font-size:18px;line-height:1.3}p{max-width:52ch}.lead{font-size:18px}.note{font-size:13px;color:var(--muted)}.primary,.secondary,.option{width:100%;padding:15px 16px;font:inherit;cursor:pointer;border-radius:12px;text-align:left;display:block;transition:background .15s}.primary{background:var(--ink);color:white;border:1px solid var(--ink);text-align:center;font-weight:650;margin-top:20px}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink);text-align:center;margin-top:10px}.option{background:var(--paper);border:1px solid var(--line);color:var(--ink);margin:9px 0}.option:hover,.option[aria-pressed=true]{background:#e7ebe3;border-color:#687b6d}.primary:focus-visible,.secondary:focus-visible,.option:focus-visible,textarea:focus-visible{outline:3px solid #a34e49;outline-offset:3px}.bar{height:5px;background:#e1e0d8;border-radius:10px;margin:14px 0 24px;overflow:hidden}.bar div{height:100%;background:#607563}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.nav button{border:0;background:transparent;font:inherit;color:var(--muted);cursor:pointer;padding:10px 0;text-decoration:underline}.scene{font:normal 25px/1.3 Georgia,serif;color:var(--accent);margin:12px 0 20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 7px;font-weight:650}.return{background:#e5e9e0;border-color:#d4dbd0}.return p:last-child,.panel p:last-child{margin-bottom:0}footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}a{color:inherit}textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper);color:var(--ink);resize:vertical;min-height:80px}button:disabled{opacity:.5;cursor:default}.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:5px 0 16px}#app:focus{outline:none}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body><main><header><strong>SVETA MINDSET</strong><span>ВОЗВРАЩЁННАЯ ЖИЗНЬ</span></header><section id="app" tabindex="-1" aria-live="polite"></section><footer>Авторский инструмент самонаблюдения. Не клиническая диагностика и не научно валидированный тест. Ответы остаются в памяти этой страницы и не отправляются на сервер.</footer></main><script>
-const DATA={"questions": [["Суббота. Вы наконец-то распланировали день для себя. Близкий человек просит о помощи, которая может подождать. Что чаще всего происходит?", [["a", "Меняю планы: не хочется, чтобы человек обиделся."], ["b", "Соглашаюсь, иначе буду чувствовать себя эгоистом."], ["c", "Долго выясняю обстоятельства, прежде чем решиться отказать."], ["d", "Иногда отказываю, но потом полдня мысленно возвращаюсь к разговору."]]], ["Вам предлагают выбрать подарок или заказать что-то в ресторане. Вы знаете, чего хотите. Что вам знакомо?", [["a", "Сначала выясняю, чего хочется другому, чтобы никого не расстроить."], ["b", "Выбираю что-нибудь скромнее, чтобы не показаться требовательным человеком."], ["c", "Откладываю выбор: вдруг есть вариант получше или момент неподходящий."], ["d", "Выбираю желаемое, а потом долго думаю, не переборщил(а) ли."]]], ["Есть дело, на котором вы могли бы больше зарабатывать. Что чаще всего тормозит?", [["a", "На свои планы не хватает времени: постоянно кому-то помогаю."], ["b", "Неловко назвать цену, попросить прибавку или предложить свою работу."], ["c", "Кажется, что нужно ещё поучиться, подготовиться или всё просчитать."], ["d", "После отказа или критики надолго пропадает желание продолжать."]]], ["У вас с близким человеком разные желания на вечер. Что происходит чаще?", [["a", "Уступаю, чтобы не испортить ему настроение."], ["b", "Не озвучиваю своё: не хочу выглядеть капризным человеком."], ["c", "Жду идеального момента для разговора, иногда до конца вечера."], ["d", "Говорю о своём желании, но потом часами прокручиваю реакцию."]]], ["Вы хотите начать что-то своё: блог, проект, новое занятие. Что случалось в этом году?", [["a", "Свои планы снова уступали место чужим срочным делам."], ["b", "Сдерживаю себя: вдруг решат, что я слишком много о себе возомнил(а)."], ["c", "Готовлюсь, переписываю планы, жду, когда буду точно готов(а)."], ["d", "Начинаю, но после неприятного отклика выпадаю из процесса."]]], ["Вы сделали что-то в своих интересах, но результат не идеальный. Что вам ближе?", [["a", "Спешу наладить настроение тех, кого это могло задеть."], ["b", "В следующий раз уменьшаю свои запросы, чтобы не выглядеть плохо."], ["c", "Решаю, что впредь надо всё предусмотреть до действия."], ["d", "Долго разбираю, что со мной не так, хотя дело уже закончилось."]]], ["Вспомните обычную неделю 2026 года. На что уходили силы, которых потом не хватало на себя?", [["a", "Улаживать чужие обиды, споры и плохое настроение."], ["b", "Следить, чтобы никому не показаться неудобным или навязчивым."], ["c", "Готовиться к тому, что всё равно никак не начиналось."], ["d", "Приходить в себя после разговоров, отказов или ошибок."]]], ["Представьте, что в 2027 году часть этих сил снова принадлежит вам. На что вы хотите их потратить?", [["w1", "На отдых и вечера, в которые я никому ничего не должен(на)."], ["w2", "На деньги, карьеру или собственное дело."], ["w3", "На отношения, в которых можно оставаться собой."], ["w4", "На творчество, публичность или давно отложенный проект."], ["w5", "На простые удовольствия: путешествия, книги, прогулки, своё время."], ["w0", "Пока не знаю. Хочу снова понять, чего мне хочется."]]]], "results": {"a": {"name": "Сохранять чужое настроение", "scene": "Мама обиделась, и ваш вечер закончился раньше, чем начался.", "deal": "Возможно, вы отдаёте собственные планы за шанс сохранить мир с другими.", "price": "Время, отдых, внимание к своим желаниям.", "life": "Мама обиделась. А вы всё-таки поужинали. У вас обоих может быть своё настроение.", "prompt": "Когда в последний раз вы поменяли собственные планы, хотя могли обсудить другой вариант? Чего вы опасались, если бы не уступили?"}, "b": {"name": "Сохранять хорошее мнение о себе", "scene": "Хотелось десерт, но вы заказали только кофе. Не потому, что не любите сладкое.", "deal": "Возможно, вы отказываетесь от желаемого, чтобы не выглядеть жадным, навязчивым или неудобным человеком.", "price": "Удовольствия, деньги, возможность просить и предлагать.", "life": "Вы назвали цену за работу и не стали сами предлагать скидку, пока клиент молчал.", "prompt": "Вспомните последнюю просьбу или предложение, которое не озвучили. Что бы вы хотели сказать, если бы не нужно было заранее заботиться о впечатлении о себе?"}, "c": {"name": "Ждать полной готовности", "scene": "План начать своё дело снова перекочевал в новый ежедневник.", "deal": "Возможно, подготовка даёт вам ощущение контроля и помогает не встречаться с неопределённостью реального действия.", "price": "Время, попытки, опыт и возможности, которые ещё не были проверены.", "life": "Вы опубликовали первый пост до того, как нашли идеальное оформление профиля.", "prompt": "Какое дело вы уже умеете начать хотя бы в маленьком масштабе? Какой неопределённости пришлось бы встретиться, если бы сделали это сегодня?"}, "d": {"name": "Долго приходить в себя", "scene": "Клиент отказался за минуту. А вы ещё два дня решали, стоит ли вам вообще этим заниматься.", "deal": "Возможно, после неприятных событий много сил уходит на попытку восстановить уверенность или мысленно исправить произошедшее.", "price": "Внимание, отдых и силы для следующего действия.", "life": "Клиент отказался. Вы расстроились, пообедали и вернулись к своим делам.", "prompt": "Вспомните недавнее неприятное событие. Сколько времени заняло оно само, а сколько — ваши мысли о нём? Что в это время хотелось делать?"}}, "wants": {"w1": "Отдыхать и возвращать себе собственные вечера.", "w2": "Зарабатывать и развивать своё дело.", "w3": "Быть собой в отношениях.", "w4": "Создавать, проявляться и начать отложенное дело.", "w5": "Получать удовольствие от повседневной жизни.", "w0": "Снова замечать, чего вам хочется."}};
-// Перед публикацией: указать URL страницы готового практикума. Пустая строка сохраняет безопасный режим прототипа.
-const CONFIG={seasonal:true,productUrl:'',analytics:false};
-const app=document.querySelector('#app');let step=-1, answers=Array(8).fill(null), orders=[], note='';
-function track(name){if(CONFIG.analytics&&window.umami&&typeof window.umami.track==='function')window.umami.track(name);}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function screen(html){app.innerHTML=html;app.focus({preventScroll:true});window.scrollTo(0,0)}
-function start(){answers=Array(8).fill(null);note='';orders=DATA.questions.map((q,i)=>i<7?shuffle(q[1]).concat([['n','Не узнаю себя / такой ситуации не было.']]):q[1]);step=0;track('returned_life_start');render()}
-function intro(){step=-1;screen(`<p class="kicker">Бесплатно · 8 вопросов · около 2 минут</p><h1>${CONFIG.seasonal?'Куда ушла ваша жизнь в 2026 году?':'Сколько вашей жизни уходит не на вас?'}</h1><p class="lead">Вы работали. Заботились о близких. Многое поняли. Справились с очередными трудностями.</p><p class="lead"><strong>А сколько из этого ${CONFIG.seasonal?'года':'времени'} досталось лично вам?</strong></p><p>Узнайте, какой привычный сценарий может забирать ваши силы, время, деньги и желания.</p><p>${CONFIG.seasonal?'Что вы не хотите переносить в 2027 год?':'На что вам хочется направить свои силы?'}</p><button class="primary" onclick="start()">Узнать свой сценарий</button><p class="note" style="margin-top:12px">Без регистрации. Выбирайте то, что чаще было похоже на вас. Не ищите правильный ответ.</p>`)}
-function choose(v){answers[step]=v;if(step===7){step=8;track('returned_life_complete');renderResult()}else{step++;render()}}
-function back(){if(step>0){step--;render()}else{intro()}}
-function render(){const q=DATA.questions[step];const opts=orders[step];screen(`<p class="kicker">${step===7?'Ваше желание':'Вопрос'} ${step+1} из 8</p><div class="bar" role="progressbar" aria-label="Прогресс" aria-valuenow="${step+1}" aria-valuemin="0" aria-valuemax="8"><div style="width:${(step+1)*12.5}%"></div></div><h2>${q[0]}</h2><p class="note">${step===7?'Этот ответ не влияет на определение сценария.':'Выберите один наиболее знакомый вариант.'}</p>${opts.map(([v,t])=>`<button class="option" aria-pressed="${answers[step]===v}" onclick="choose('${v}')">${t}</button>`).join('')}<div class="nav"><button onclick="back()">← ${step===0?'На главную':'Назад'}</button><span class="note">${step===7?'Последний вопрос':''}</span></div>`)}
-function resultKeys(){const count={a:0,b:0,c:0,d:0};answers.slice(0,7).forEach(v=>{if(v in count)count[v]++});const max=Math.max(...Object.values(count));return {keys:max?Object.keys(count).filter(k=>count[k]===max):[],max}}
-function block(k){const r=DATA.results[k];return `<div class="panel"><p class="label">Знакомая ситуация</p><p class="scene">${r.scene}</p><p class="label">Возможная скрытая сделка</p><p>${r.deal}</p><p class="label">Чем приходится платить</p><p>${r.price}</p></div><div class="panel return"><p class="label">Как может выглядеть возвращённая жизнь</p><p>${r.life}</p></div><div class="panel"><p class="label">Один вопрос для себя</p><p>${r.prompt}</p></div>`}
-function renderResult(){const {keys,max}=resultKeys();let body='';if(!keys.length){body='<h2>Нет явно знакомого сценария</h2><p>В этих семи ситуациях вы не узнали себя. Это не означает, что трудностей нет: вопросы могут просто не отражать ваш опыт. Начните с того, на что вам хочется направить свои силы.</p>'}else if(max===1){body='<h2>Пока нет выраженного повторения</h2><p>Каждый из выбранных сценариев встретился только один раз. Не стоит делать вывод о привычном сценарии по таким ответам. Ниже — знакомые вам темы для размышления.</p>'+keys.map(k=>`<h3>${DATA.results[k].name}</h3>`).join('')+'<div class="panel"><p class="label">Один вопрос для себя</p><p>Какой конкретный момент из ответов вам хочется исследовать внимательнее? Что вы хотели сделать тогда?</p></div>'}else if(keys.length>1){body='<h2>У вас несколько одинаково знакомых сценариев</h2><p>По вашим ответам нельзя выделить один ведущий. Выберите для себя тот, который сегодня важнее. Это не диагноз и не рейтинг.</p>'+keys.map(k=>`<h3>${DATA.results[k].name}</h3>${block(k)}`).join('')}else{body=`<h2>${DATA.results[keys[0]].name}</h2><p>Среди предложенных ситуаций этот сценарий встречался в ваших ответах чаще других. Это рабочая гипотеза для самонаблюдения.</p>${block(keys[0])}`}
-screen(`<p class="kicker">Ваш результат</p>${body}<div class="panel return"><p class="label">Что вы хотите вернуть себе</p><h3>${DATA.wants[answers[7]]||DATA.wants.w0}</h3><p>Не обязательно сначала перестать тревожиться, стесняться или расстраиваться. Важно заметить, какой выбор вы хотите делать иначе.</p></div><label for="memo" class="label">Если хочется, запишите одну свою ситуацию (необязательно)</label><textarea id="memo" placeholder="Я хотела… Но вместо этого…" oninput="note=this.value"></textarea><p class="note">Запись никуда не отправляется и исчезнет при закрытии или обновлении страницы.</p><div class="panel" id="offer"><p class="label">Следующий шаг · авторский практикум</p><h3>Год, в котором я снова себя отложила</h3><p>Исследуйте на конкретных ситуациях своего года, что сохранял привычный выбор, чем вы за это платили и что хотите вернуть себе.</p><strong>1 900 ₽</strong><button class="primary" onclick="product()">Посмотреть практикум</button>${CONFIG.productUrl?'':'<p class="note" style="margin-top:10px">Режим прототипа: страница практикума пока не подключена.</p>'}</div><button class="secondary" onclick="copyResult()">Скопировать мой итог</button><p id="copyStatus" class="note" role="status"></p><div class="nav"><button onclick="step=7;render()">← Изменить ответ</button><button onclick="intro()">Пройти заново</button></div>`);document.querySelector('#memo').value=note}
-function product(){if(CONFIG.productUrl){track('returned_life_product_click');location.href=CONFIG.productUrl}else{alert('Это рабочий прототип. Перед запуском здесь будет ссылка на страницу практикума. Оплата не подключена.')}}
-async function copyResult(){const {keys,max}=resultKeys();const summary=keys.length?(max===1?'Знакомые темы: ':'Мои возможные сценарии: ')+keys.map(k=>DATA.results[k].name).join('; '):'Явного сценария по этим вопросам не выявлено.';const text='SVETA MINDSET — мой итог\n'+summary+'\nХочу вернуть себе: '+DATA.wants[answers[7]]+(note?'\nМоя ситуация: '+note:'');try{await navigator.clipboard.writeText(text);document.querySelector('#copyStatus').textContent='Итог скопирован.'}catch(e){const field=document.createElement('textarea');field.value=text;document.querySelector('#copyStatus').replaceChildren(field);field.focus();field.select();document.querySelector('#copyStatus').append(' Выделенный текст можно скопировать вручную.')}}
-intro();</script></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1eb"><title>Куда ушла ваша жизнь? | SVETA MINDSET</title><style>
+:root{color-scheme:light;--bg:#f5f1eb;--ink:#26342e;--muted:#5c665e;--line:#d8d8cf;--paper:#fffdfa;--accent:#a34e49}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:620px;margin:auto;padding:22px 20px 40px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;gap:10px}header strong{font-size:12px;letter-spacing:.19em}header span{font-size:11px;color:var(--muted)}.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:28px 0 12px}h1,h2,h3,p{margin:0 0 16px}h1{font-family:Georgia,serif;font-weight:normal;line-height:1.06;font-size:clamp(40px,10vw,64px);letter-spacing:-.045em}h2{font-size:clamp(24px,5.7vw,34px);line-height:1.2;letter-spacing:-.03em}h3{font-size:18px;line-height:1.3}p{max-width:52ch}.lead{font-size:18px}.note{font-size:13px;color:var(--muted)}.primary,.secondary,.option{width:100%;padding:15px 16px;font:inherit;cursor:pointer;border-radius:12px;text-align:left;display:block;transition:background .15s}.primary{background:var(--ink);color:white;border:1px solid var(--ink);text-align:center;font-weight:650;margin-top:20px}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink);text-align:center;margin-top:10px}.option{background:var(--paper);border:1px solid var(--line);color:var(--ink);margin:9px 0}.option:hover,.option[aria-pressed=true]{background:#e7ebe3;border-color:#687b6d}.primary:focus-visible,.secondary:focus-visible,.option:focus-visible,textarea:focus-visible{outline:3px solid #a34e49;outline-offset:3px}.bar{height:5px;background:#e1e0d8;border-radius:10px;margin:14px 0 24px;overflow:hidden}.bar div{height:100%;background:#607563}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.nav button{border:0;background:transparent;font:inherit;color:var(--muted);cursor:pointer;padding:10px 0;text-decoration:underline}.scene{font:normal 25px/1.3 Georgia,serif;color:var(--accent);margin:12px 0 20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 7px;font-weight:650}.return{background:#e5e9e0;border-color:#d4dbd0}.return p:last-child,.panel p:last-child{margin-bottom:0}footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}a{color:inherit}textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper);color:var(--ink);resize:vertical;min-height:80px}button:disabled{opacity:.5;cursor:default}.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:5px 0 16px}#app:focus{outline:none}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main { padding-top: 16px; }
+header { padding-bottom: 12px; }
+.kicker { margin: 20px 0 9px; }
+.intro h1 { margin-bottom: 18px; }
+.intro-scenes { margin-bottom: 14px; line-height: 1.48; }
+.intro p { margin-bottom: 12px; }
+.intro .primary { margin-top: 14px; }
+.intro .note { margin-top: 10px; }
+.bar { margin: 10px 0 18px; }
+.option { min-height: 48px; padding: 11px 14px; }
+.option.neutral { background: transparent; }
+.option.neutral:hover, .option.neutral[aria-pressed=true] { background: #e7ebe3; }
+.return { background: var(--ink); color: var(--bg); padding: clamp(18px, 5vw, 32px); }
+.return h3 { font: 30px/1.12 Georgia, serif; }
+.return ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.return li { padding: 10px 0; border-bottom: 1px solid #ffffff30; }
+.return .closing { color: #e1e7de; }
+.card-preview { width: min(100%, 360px); height: auto; display: block; margin: 0 auto; border-radius: 4px; }
+.author { padding: 14px 0 4px; border-top: 1px solid var(--line); margin-top: 28px; }
+.author img { display: block; width: 80px; height: 80px; object-fit: cover; border-radius: 50%; margin-bottom: 12px; }
+.status { margin-top: 8px; overflow-wrap: anywhere; }
+.status:empty { margin: 0; }
+.offer-link { text-decoration: none; }
+@media (max-width: 430px) {
+  main { padding-inline: 16px; }
+  .intro h1 { font-size: clamp(38px, 10vw, 44px); }
+  .intro .lead { font-size: 17px; }
+}
+</style></head><body><main><header><strong>SVETA MINDSET</strong><span>ВОЗВРАЩЁННАЯ ЖИЗНЬ</span></header><section id="app" tabindex="-1"></section><footer>Авторский инструмент самонаблюдения. Для клинической диагностики используют другие инструменты. Научную валидность квиза не проверяли. Ответы остаются в памяти этой страницы и не отправляются на сервер.</footer></main><script>
+const DATA = {
+  "questions": [
+    [
+      "Вы наконец запланировали субботу для себя. Утром звонит мама или другой близкий человек с просьбой, которая вполне может подождать до завтра. Что происходит дальше?",
+      [
+        [
+          "a",
+          "Меняю планы. Проще помочь сегодня, чем оставить маму обиженной."
+        ],
+        [
+          "b",
+          "Соглашаюсь. Не хочу, чтобы обо мне подумали, что на меня нельзя положиться."
+        ],
+        [
+          "c",
+          "Пишу ответ, стираю и жду, когда наконец соберусь с духом."
+        ],
+        [
+          "d",
+          "Откладываю просьбу до завтра, но после разговора ещё полдня прихожу в себя."
+        ],
+        [
+          "s",
+          "Говорю, что могу помочь завтра, и занимаюсь своими делами."
+        ],
+        [
+          "x",
+          "У меня не было такой ситуации."
+        ]
+      ]
+    ],
+    [
+      "Вы в ресторане. Хочется заказать десерт, но за ужин платит другой человек. Что вы обычно делаете?",
+      [
+        [
+          "a",
+          "Заказываю десерт, только если вижу, что собеседник в хорошем настроении. Иначе боюсь его расстроить."
+        ],
+        [
+          "b",
+          "Хотелось десерт, но заказала только кофе. Не хочу выглядеть так, будто пользуюсь приглашением."
+        ],
+        [
+          "c",
+          "Жду, когда буду точно уверена в выборе. К тому времени меню уже унесли."
+        ],
+        [
+          "d",
+          "Заказываю десерт, но после замечания о цене уже не могу им насладиться."
+        ],
+        [
+          "s",
+          "Заказываю десерт, если мне его хочется."
+        ],
+        [
+          "x",
+          "Не была в такой ситуации."
+        ]
+      ]
+    ],
+    [
+      "Клиент спрашивает стоимость вашей работы или появляется возможность поговорить с руководителем о повышении зарплаты. Что вам знакомо?",
+      [
+        [
+          "a",
+          "Уступаю в деньгах, если вижу, что собеседник начинает раздражаться."
+        ],
+        [
+          "b",
+          "Назвала цену и тут же предложила скидку. Клиент ещё ничего не ответил, а мне уже неловко просить столько."
+        ],
+        [
+          "c",
+          "Решаю, что сначала надо собрать ещё пару удачных примеров работы."
+        ],
+        [
+          "d",
+          "Если предыдущий разговор закончился отказом, мне ещё долго трудно начать следующий."
+        ],
+        [
+          "s",
+          "Называю сумму, которую считаю подходящей, и жду ответа."
+        ],
+        [
+          "x",
+          "Мне пока не приходилось обсуждать цену или прибавку."
+        ]
+      ]
+    ],
+    [
+      "Вы собрались встретиться с подругой. Муж или партнёр недоволен тем, что вы опять куда-то собрались. Что происходит дальше?",
+      [
+        [
+          "a",
+          "Переношу встречу. Мне проще остаться дома, чем видеть, как он злится."
+        ],
+        [
+          "b",
+          "Остаюсь дома. Не хочу, чтобы он считал меня женой, которой лишь бы сбежать из дома."
+        ],
+        [
+          "c",
+          "Собираюсь объяснить свои планы, но всё жду, когда смогу подобрать нужные слова."
+        ],
+        [
+          "d",
+          "Встречаюсь с подругой, но весь вечер мысленно продолжаю разговор с мужем."
+        ],
+        [
+          "s",
+          "Говорю, когда вернусь, и иду на встречу."
+        ],
+        [
+          "x",
+          "Такого разговора с партнёром у меня не было."
+        ]
+      ]
+    ],
+    [
+      "В январе вы собирались начать вести блог, открыть своё дело или заняться тем, о чём давно мечтаете. Уже декабрь. Что происходило весь этот год?",
+      [
+        [
+          "a",
+          "Когда близкие расстраивались из-за моих планов, я снова отодвигала их, чтобы дома было спокойно."
+        ],
+        [
+          "b",
+          "Не решалась рассказать о своём деле. Вдруг подумают, что я слишком много о себе возомнила."
+        ],
+        [
+          "c",
+          "Весь год готовилась начать. Даже купила красивый ежедневник."
+        ],
+        [
+          "d",
+          "Начала, получила неприятный комментарий и на несколько недель выпала из процесса."
+        ],
+        [
+          "s",
+          "Попробовала то, что давно хотелось, и дальше решала по ходу."
+        ],
+        [
+          "x",
+          "У меня не было такого плана на год."
+        ]
+      ]
+    ],
+    [
+      "Вы сделали то, на что долго решались. Но получили отказ, критику или совсем не тот результат, на который рассчитывали. Как проходит ваш следующий день?",
+      [
+        [
+          "a",
+          "Проверяю, кто на меня обиделся, и трачу день на то, чтобы все снова были довольны."
+        ],
+        [
+          "b",
+          "Думаю, как теперь выгляжу в чужих глазах, и стараюсь показать, что на меня всё ещё можно положиться."
+        ],
+        [
+          "c",
+          "Сажусь за новый план. Следующую попытку сделаю, когда буду уверена, что всё предусмотрела."
+        ],
+        [
+          "d",
+          "Откладываю обычные дела. Разговор давно закончился, а я всё ещё прихожу в себя."
+        ],
+        [
+          "s",
+          "Решаю, что буду делать дальше, и возвращаюсь к своим делам."
+        ],
+        [
+          "x",
+          "Со мной такого пока не случалось."
+        ]
+      ]
+    ],
+    [
+      "Наконец наступил вечер. Все дела вроде бы закончились, но сил на то, чего вам хотелось, уже нет. Куда они чаще всего ушли?",
+      [
+        [
+          "a",
+          "Пока все вокруг не успокоились, до своих дел так и не добралась."
+        ],
+        [
+          "b",
+          "Весь день старалась выглядеть человеком, который справляется сам и никого ни о чём не просит."
+        ],
+        [
+          "c",
+          "Опять готовилась к делу, которое давно можно было попробовать."
+        ],
+        [
+          "d",
+          "Приходила в себя после одного неприятного разговора. Он длился десять минут."
+        ],
+        [
+          "s",
+          "Устала от обычных дел. Если мне чего-то хочется, могу выделить время для себя."
+        ],
+        [
+          "x",
+          "Не припомню таких вечеров."
+        ]
+      ]
+    ],
+    [
+      "Представьте, что {next} часть этих сил снова принадлежит вам. На что вам хочется их потратить?",
+      [
+        [
+          "w1",
+          "На отдых и вечера, когда можно делать что хочется."
+        ],
+        [
+          "w2",
+          "На то, чтобы больше зарабатывать и попробовать своё дело."
+        ],
+        [
+          "w3",
+          "На отношения, в которых можно быть собой."
+        ],
+        [
+          "w4",
+          "На творчество и проект, который я давно откладываю."
+        ],
+        [
+          "w5",
+          "На прогулки, поездки, книги и другие радости."
+        ],
+        [
+          "w0",
+          "Пока не знаю. Хочу снова понять, чего мне хочется."
+        ]
+      ]
+    ]
+  ],
+  "results": {
+    "a": {
+      "name": "Чужое настроение",
+      "scene": "Мама обиделась, и ваш вечер закончился раньше, чем начался.",
+      "deal": "Возможно, вы отдаёте собственные планы за шанс сохранить мир с другими.",
+      "price": "Время, отдых, внимание к своим желаниям.",
+      "life": [
+        "Мама обиделась. А вы пошли ужинать.",
+        "Муж недоволен. А вы встретились с подругой.",
+        "Подруга попросила о несрочной помощи. А вы дочитали книгу.",
+        "Коллега расстроился из-за вашего отказа. А вы вовремя ушли домой.",
+        "Родственники не одобрили ваши планы на отпуск. А вы всё равно купили билеты."
+      ],
+      "prompt": "Какой свой план вы изменили в последний раз, чтобы близкий человек не расстроился?",
+      "closing": "Возможно, именно так выглядит жизнь, в которой чужое настроение больше не распоряжается вашим расписанием.",
+      "share": "Мне необязательно ждать, пока все вокруг будут довольны, чтобы начать жить."
+    },
+    "b": {
+      "name": "Хорошее мнение о себе",
+      "scene": "Хотелось десерт, но вы заказали только кофе. Не потому, что не любите сладкое.",
+      "deal": "Возможно, вы отказываетесь от желаемого, чтобы не выглядеть жадным, навязчивым или неудобным человеком.",
+      "price": "Удовольствия, деньги, возможность просить и предлагать.",
+      "life": [
+        "Захотелось десерт. Заказали десерт.",
+        "Клиент спросил стоимость. Вы назвали её без оправданий.",
+        "Захотелось красивую дорогую вещь. Купили, если можете себе позволить, без мысленной объяснительной для всей семьи.",
+        "Понравился мужчина. Вы позволили ему об этом узнать.",
+        "Понадобилась помощь. Вы попросили, не доказывая предварительно, что заслужили её."
+      ],
+      "prompt": "О чём бы вы попросили, если бы могли на минуту забыть о том, как эта просьба выглядит со стороны?",
+      "closing": "Оказывается, можно быть хорошим человеком и при этом много чего хотеть.",
+      "share": "Я могу хотеть большего, не оправдываясь за свои желания."
+    },
+    "c": {
+      "name": "Ожидание готовности",
+      "scene": "План начать своё дело снова перекочевал в новый ежедневник.",
+      "deal": "Возможно, подготовка даёт вам ощущение контроля и помогает не встречаться с неопределённостью реального действия.",
+      "price": "Время, попытки, опыт и возможности, которые ещё не были проверены.",
+      "life": [
+        "Написали пост. Опубликовали. Пошли пить чай.",
+        "Захотели больше зарабатывать. Поговорили о повышении зарплаты.",
+        "Сняли первое видео, хотя не очень понравился собственный голос.",
+        "Предложили клиенту работу, которую уже умеете делать, не дожидаясь четвёртого диплома.",
+        "Захотели заниматься танцами. Записались на ближайшее занятие, а не в планы на потом."
+      ],
+      "prompt": "Какую часть отложенного дела вы уже умеете сделать с тем, что у вас есть?",
+      "closing": "Возможно, многое из того, к чему вы готовитесь, уже можно понемногу проживать.",
+      "share": "Мне необязательно чувствовать себя полностью готовой, чтобы начать."
+    },
+    "d": {
+      "name": "Постоянное восстановление",
+      "scene": "Клиент отказался за минуту. А вы ещё два дня решали, стоит ли вам вообще этим заниматься.",
+      "deal": "Возможно, после отказа вы снова и снова возвращаетесь к разговору, чтобы понять, где всё пошло не так и можно ли было что-то исправить.",
+      "price": "Внимание, отдых и силы для следующего действия.",
+      "life": [
+        "Клиент отказался. Вы написали следующему.",
+        "Кто-то оставил неприятный комментарий. А вы не отменили публикацию следующего поста.",
+        "Не получили взаимности на свидании. Утром всё равно с удовольствием выбрали красивое платье.",
+        "Поссорились с мужем. Не отменили все остальные планы на день.",
+        "Допустили ошибку. Исправили её и пошли обедать."
+      ],
+      "prompt": "Что вы собирались сделать в день, который заняли мысли о неприятном разговоре?",
+      "closing": "Неприятные события по-прежнему случаются. Просто им больше не обязательно отдавать несколько дней своей жизни.",
+      "share": "Один неприятный разговор не обязан забирать весь мой день."
+    }
+  },
+  "wants": {
+    "w1": "вечера для себя",
+    "w2": "время на рост дохода и своё дело",
+    "w3": "свободу быть собой в отношениях",
+    "w4": "время на творчество и давно отложенный проект",
+    "w5": "время на прогулки, поездки, книги и другие радости",
+    "w0": "возможность снова слышать свои желания"
+  }
+};
+
+const CONFIG = {
+  year: 2026,
+  nextYear: 2027,
+  publicUrl: 'https://ogniven.github.io/returned-life-quiz/',
+  authorPhoto: '',
+  productUrl: '',
+  // Заполнить данными из настоящего скрипта Umami.
+  umami: { scriptUrl: '', websiteId: '' }
+};
+const yearText = CONFIG.year ? `в ${CONFIG.year} году` : '';
+const nextText = CONFIG.nextYear ? `в ${CONFIG.nextYear} году` : 'теперь';
+const title = `Куда ушла ваша жизнь${yearText ? ' ' + yearText : ''}?`;
+const shareTitle = CONFIG.nextYear ? `В ${CONFIG.nextYear} году я хочу вернуть себе` : 'Я хочу вернуть себе';
+const app = document.querySelector('#app');
+const scenarios = Object.keys(DATA.results);
+const utm = new URLSearchParams(location.search);
+const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
+let step = -1;
+let answers, orders, note, started, completedSteps, completed, card;
+
+document.title = title + ' | SVETA MINDSET';
+
+function setupAnalytics() {
+  const { scriptUrl, websiteId } = CONFIG.umami;
+  if (!scriptUrl || !websiteId) return;
+  const script = document.createElement('script');
+  script.src = scriptUrl;
+  script.async = true;
+  script.dataset.websiteId = websiteId;
+  script.dataset.autoTrack = 'false';
+  document.head.append(script);
+}
+
+function track(event) {
+  if (!CONFIG.umami.scriptUrl || !CONFIG.umami.websiteId || typeof window.umami?.track !== 'function') return;
+  const url = new URL(location.pathname, location.origin);
+  for (const key of utmKeys) {
+    if (utm.has(key)) url.searchParams.set(key, utm.get(key));
+  }
+  try {
+    Promise.resolve(window.umami.track(defaults => ({
+      ...defaults,
+      name: 'returned_life_' + event,
+      url: url.pathname + url.search
+    }))).catch(() => {});
+  } catch {
+    // Сбой аналитики не прерывает прохождение.
+  }
+}
+
+function shuffle(options) {
+  const shuffled = options.slice();
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function screen(html) {
+  app.innerHTML = html;
+  app.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function reset() {
+  answers = Array(DATA.questions.length).fill(null);
+  orders = DATA.questions.map(([, options], i) =>
+    i < 7 ? shuffle(options.slice(0, 4)).concat(options.slice(4)) : options
+  );
+  note = '';
+  started = false;
+  completedSteps = new Set();
+  completed = false;
+  card = null;
+}
+
+function start() {
+  step = 0;
+  if (!started) {
+    started = true;
+    track('start');
+  }
+  render();
+}
+
+function intro() {
+  step = -1;
+  const closing = CONFIG.nextYear ? `Что вы не хотите переносить в ${CONFIG.nextYear} год?` : 'Что вы хотите вернуть себе?';
+  screen(`<div class="intro">
+    <p class="kicker">Бесплатно · 8 вопросов</p>
+    <h1>${title}</h1>
+    <p class="intro-scenes">Мама обиделась. Весь вечер думала об этом.<br>
+      Муж недоволен. Отменила свои планы.<br>
+      Клиент отказался. Два дня приходила в себя.<br>
+      Хотелось десерт, но заказала только кофе.<br>
+      Хотела начать своё дело, но купила ещё одно обучение.</p>
+    <p class="lead"><strong>А сколько времени${CONFIG.year ? ' в этом году' : ''} вы жили, а сколько приходили в себя?</strong></p>
+    <p>Узнайте, на что могут уходить силы, которых вам потом не хватает на собственную жизнь.</p>
+    <p>${closing}</p>
+    <button class="primary" onclick="start()">Узнать свой сценарий</button>
+    <p class="note">Без регистрации. Ваши ответы никуда не отправляются.</p>
+  </div>`);
+}
+
+function choose(value) {
+  answers[step] = value;
+  if (!completedSteps.has(step)) {
+    completedSteps.add(step);
+    track('question_' + (step + 1));
+  }
+  step++;
+  if (step < DATA.questions.length) {
+    render();
+    return;
+  }
+  if (!completed) {
+    completed = true;
+    track('complete');
+  }
+  renderResult();
+}
+
+function back() {
+  if (step > 0) {
+    step--;
+    render();
+  } else {
+    intro();
+  }
+}
+
+function restart() {
+  track('restart');
+  reset();
+  intro();
+}
+
+function render() {
+  const [question] = DATA.questions[step];
+  const number = step + 1;
+  screen(`<p class="kicker">${step === 7 ? 'Ваше желание' : 'Вопрос'} ${number} из 8</p>
+    <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuenow="${number}" aria-valuemin="0" aria-valuemax="8"><div style="width:${number * 12.5}%"></div></div>
+    <h2>${question.replace('{next}', nextText)}</h2>
+    <p class="note">${step === 7 ? 'Этот ответ не влияет на результат.' : 'Выберите самый знакомый вариант.'}</p>
+    ${orders[step].map(([value, label]) => `<button class="option${value === 's' || value === 'x' ? ' neutral' : ''}" aria-pressed="${answers[step] === value}" onclick="choose('${value}')">${label}</button>`).join('')}
+    <div class="nav"><button onclick="back()">← ${step === 0 ? 'На главную' : 'Назад'}</button></div>`);
+}
+
+function resultKeys() {
+  const count = { a: 0, b: 0, c: 0, d: 0 };
+  let calm = 0;
+  let unfamiliar = 0;
+  for (const answer of answers.slice(0, 7)) {
+    if (scenarios.includes(answer)) count[answer]++;
+    if (answer === 's') calm++;
+    if (answer === 'x') unfamiliar++;
+  }
+  const max = Math.max(...Object.values(count));
+  const scored = Object.values(count).reduce((total, value) => total + value, 0);
+  return {
+    keys: scored >= 3 && max >= 2 ? scenarios.filter(key => count[key] === max) : [],
+    max, calm, unfamiliar
+  };
+}
+
+function scenarioSummary(key, mixed) {
+  const result = DATA.results[key];
+  return `<section class="panel">
+    ${mixed ? `<h3>${result.name}</h3>` : ''}
+    <p class="label">Знакомая ситуация</p><p class="scene">${result.scene}</p>
+    <p class="label">Возможная скрытая сделка</p><p>${result.deal}</p>
+    <p class="label">Чем приходится платить</p><p>${result.price}</p>
+  </section>`;
+}
+
+function lifeBlock(results) {
+  // При равных результатах берём примеры по очереди из каждого сценария.
+  const examples = results[0].life.flatMap((_, i) => results.map(result => result.life[i])).slice(0, 5);
+  return `<section id="returned-life" class="panel return">
+    <h3>Как может выглядеть ваша возвращённая жизнь</h3>
+    <ul>${examples.map(example => `<li>${example}</li>`).join('')}</ul>
+    <p class="closing">${results.length === 1 ? results[0].closing : 'Возможно, свои планы снова получат место в вашем дне.'}</p>
+  </section>`;
+}
+
+function outcome({ keys, max, calm, unfamiliar }) {
+  const heading = '<h2>На что могут уходить ваши силы</h2>';
+  if (!keys.length) {
+    const context = [
+      calm ? 'В знакомых ситуациях, где вы действовали спокойно, вам удавалось учитывать собственные интересы.' : '',
+      unfamiliar ? 'С некоторыми ситуациями из вопросов вы пока не сталкивались.' : ''
+    ].filter(Boolean).join(' ');
+    return `${heading}<p>${max ? 'В ответах пока мало повторений, чтобы выделить один сценарий.' : 'По этим ответам привычный сценарий не выделился.'}</p>
+      ${context ? `<p>${context}</p>` : ''}
+      <section id="returned-life" class="panel return">
+        <h3>Как может выглядеть ваша возвращённая жизнь</h3>
+        <p>В вашем расписании на этой неделе есть время для того, чего хочется именно вам. Как это будет выглядеть, решаете вы.</p>
+      </section>
+      <section class="panel"><h3>Один вопрос для себя</h3><p>Для чего вам хотелось бы освободить место в ближайшие дни?</p></section>`;
+  }
+  const mixed = keys.length > 1;
+  const results = keys.map(key => DATA.results[key]);
+  return `${heading}
+    ${mixed ? '<p>В ваших ответах одинаково часто встречались несколько ситуаций.</p>' : `<h3>${results[0].name}</h3><p>Этот сценарий повторился в ваших ответах чаще других.</p>`}
+    ${keys.map(key => scenarioSummary(key, mixed)).join('')}
+    ${lifeBlock(results)}
+    <section class="panel"><h3>Один вопрос для себя</h3><p>${mixed ? 'В какой недавней ситуации вам особенно хотелось заняться своим делом, а силы ушли на другое?' : results[0].prompt}</p></section>`;
+}
+
+function renderResult() {
+  const result = resultKeys();
+  const want = DATA.wants[answers[7]];
+  card = {
+    want,
+    phrase: result.keys.length === 1 ? DATA.results[result.keys[0]].share :
+      result.keys.length > 1 ? 'В моих планах может быть место и для меня.' :
+      'Моим желаниям найдётся место в моей жизни.'
+  };
+  screen(`<p class="kicker">Ваш результат</p>
+    ${outcome(result)}
+    <section class="panel"><p class="label">Что вы хотите вернуть себе</p><h3>${want[0].toUpperCase() + want.slice(1)}</h3></section>
+    <label for="memo" class="label">Если хочется, запишите одну свою ситуацию</label>
+    <textarea id="memo" placeholder="Я хотела… Но вместо этого…" oninput="note = this.value"></textarea>
+    <p class="note">Запись никуда не отправляется и исчезнет при обновлении или закрытии страницы.</p>
+    <button class="secondary" onclick="copyResult()">Скопировать мой итог</button>
+    <div id="result-status" class="note status" role="status"></div>
+    <section id="share" class="panel">
+      <canvas id="card" class="card-preview" width="1080" height="1350" role="img" aria-label="${shareTitle} ${want}. ${card.phrase}"></canvas>
+      <button class="primary" onclick="saveCard(this)">Сохранить карточку</button>
+      <button class="secondary" onclick="copyText(shareText(), 'card-status')">Скопировать текст</button>
+      <div id="card-status" class="note status" role="status"></div>
+    </section>
+    <section class="author">
+      ${CONFIG.authorPhoto ? `<img src="${CONFIG.authorPhoto}" alt="Света" loading="lazy" width="80" height="80">` : ''}
+      <h3>Света | SVETA MINDSET</h3>
+      <p>Психолог психоаналитической ориентации.</p>
+      <p>Меня интересует, почему человек уже понимает, чего хочет от жизни, но снова выбирает привычное. И сколько собственной жизни он отдаёт за возможность не сталкиваться с чужим недовольством, неопределённостью или страхом ошибки.</p>
+    </section>
+    <section class="panel" id="offer">
+      <p class="label">Авторский практикум SVETA MINDSET</p>
+      <h3>Год, в котором я снова себя отложила</h3>
+      <p>Вспомните, чего вы хотели в начале года. Что из этого так и осталось в планах?</p>
+      <p>В практикуме мы исследуем конкретные ситуации вашей жизни. Посмотрим, почему вы снова выбирали привычное, что этот выбор помогал вам сохранять и чем приходилось за это платить.</p>
+      <p>Чтобы понять, какую часть своей жизни вы хотите вернуть.</p>
+      <p>Стоимость <strong>1 900 ₽</strong></p>
+      ${CONFIG.productUrl ?
+        '<a class="primary offer-link" id="product-link">Посмотреть практикум</a>' :
+        '<button class="primary" disabled aria-describedby="offer-status">Посмотреть практикум</button><p id="offer-status" class="note status">Практикум готовится к запуску.</p>'}
+    </section>
+    <div class="nav"><button onclick="back()">← Изменить ответы</button><button onclick="restart()">Пройти заново</button></div>`);
+  document.querySelector('#memo').value = note;
+  const productLink = document.querySelector('#product-link');
+  if (productLink) {
+    const url = new URL(CONFIG.productUrl, location.href);
+    for (const key of utmKeys) {
+      if (utm.has(key) && !url.searchParams.has(key)) url.searchParams.set(key, utm.get(key));
+    }
+    productLink.href = url.href;
+    productLink.addEventListener('click', () => track('product_click'));
+    productLink.addEventListener('auxclick', event => {
+      if (event.button === 1) track('product_click');
+    });
+  }
+  try {
+    drawCard(document.querySelector('#card'));
+  } catch {
+    document.querySelector('#card-status').textContent = 'Не удалось отобразить карточку. Вы можете скопировать её текст.';
+  }
+}
+
+const cardClosing = 'Год, в котором я перестану себя откладывать.';
+
+function shareText() {
+  return ['SVETA MINDSET', `${shareTitle} ${card.want}.`, card.phrase, cardClosing, CONFIG.publicUrl].join('\n\n');
+}
+
+function copyResult() {
+  const { keys } = resultKeys();
+  const summary = keys.length ? keys.map(key => DATA.results[key].name).join(', ') :
+    'По этим ответам привычный сценарий не выделился.';
+  const text = ['SVETA MINDSET | Мой итог', summary, `Хочу вернуть себе ${card.want}.`];
+  if (note.trim()) text.push('Моя ситуация\n' + note);
+  copyText(text.join('\n\n'), 'result-status');
+}
+
+async function copyText(text, statusId) {
+  const status = document.getElementById(statusId);
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = 'Текст скопирован.';
+    if (status.isConnected) track('copy_result');
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.setAttribute('aria-label', 'Текст для копирования');
+    status.replaceChildren('Скопируйте выделенный текст вручную.', field);
+    field.focus();
+    field.select();
+  }
+}
+
+function drawCard(canvas) {
+  const context = canvas.getContext('2d');
+  const left = 96;
+  const width = 888;
+  context.fillStyle = '#263e33';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = '#a8b5a2';
+  context.lineWidth = 2;
+  context.strokeRect(58, 58, 964, 1234);
+  context.fillStyle = '#f5f1eb';
+  context.textBaseline = 'top';
+
+  function lines(text, font, top, lineHeight) {
+    context.font = font;
+    let line = '';
+    for (const word of text.split(' ')) {
+      const combined = line ? line + ' ' + word : word;
+      if (line && context.measureText(combined).width > width) {
+        context.fillText(line, left, top);
+        top += lineHeight;
+        line = word;
+      } else {
+        line = combined;
+      }
+    }
+    context.fillText(line, left, top);
+    return top + lineHeight;
+  }
+
+  lines('SVETA MINDSET', '600 32px system-ui', 105, 42);
+  const headingEnd = lines(shareTitle, '66px Georgia, serif', 220, 76);
+  const desireEnd = lines(card.want, 'italic 86px Georgia, serif', headingEnd + 22, 96);
+  lines(card.phrase, '42px system-ui', desireEnd + 55, 56);
+  lines(cardClosing, '35px Georgia, serif', 1130, 45);
+  lines(CONFIG.publicUrl, '27px system-ui', 1210, 37);
+}
+
+async function saveCard(button) {
+  const status = document.querySelector('#card-status');
+  const canvas = document.querySelector('#card');
+  button.disabled = true;
+  try {
+    drawCard(canvas);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('PNG unavailable');
+    if (!status.isConnected) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'sveta-mindset.png';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    status.textContent = 'PNG готов. Проверьте загрузки браузера.';
+    track('save_card');
+  } catch {
+    status.textContent = 'Не удалось сохранить PNG. Попробуйте ещё раз или скопируйте текст.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+setupAnalytics();
+reset();
+intro();
+</script>
+</body>
+</html>
